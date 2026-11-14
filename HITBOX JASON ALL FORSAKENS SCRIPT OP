@@ -1,21 +1,23 @@
--- =============================================
-By henrique😼 | hitbox jason🔪 | 😱ALL FORSAKENS😱
-       🔥OP SCRIPT🔥    |  2026❗️
--- =============================================
+--[[
+    Script Hitbox Jason🔪 | 2026 ❗️| 😱ALL FORSAKENS😱
+😼by henrique😼 | 🔥SCRIPT OP🔥
+]]
 
--- =====🔴SCRIPT HITBOX🔴=====
+-- ===== CARREGA O MÓDULO =====
 local HitboxModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/nexeralt/ForsakenHitboxExtender/refs/heads/main/open%20source.luau"))()
 
 local Players = game:GetService("Players")
 local PlayerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 
--- ===== ⚙️CONFIGURAÇÕES⚙️ =====
+-- ===== CONFIGURAÇÕES =====
 local DEFAULT_POWER = "0.50"
 local DEFAULT_TIME = "9e9"
 local IMAGE_ID = "rbxassetid://133935885466208"
 local AVISO_TEXTO = "[AVISO] esse script você pode tomar ban por causa de speed hack então jogue com cópias de FORSAKEN que não exista Anti-cheat porque esse script você pode tomar BAN PERMANENTEMENTE usando ele"
+-- ✅ POSIÇÃO INICIAL DO GUI PRINCIPAL (para resetar)
+local POSICAO_INICIAL_GUI = UDim2.new(0.05,0,0.5,-75)
 
--- ===== 🔨CRIA TUDO🔨 =====
+-- ===== CRIA TUDO =====
 local function CriarSistema()
     if PlayerGui:FindFirstChild("HitboxJason") then
         PlayerGui.HitboxJason:Destroy()
@@ -27,11 +29,11 @@ local function CriarSistema()
     ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
     ScreenGui.Parent = PlayerGui
 
-    -- ===== IMAGEM DE FUNDO (MAIOR, COMO ERA ANTES) =====
+    -- ===== IMAGEM FRAME (GUI PRINCIPAL) =====
     local ImagemFrame = Instance.new("Frame")
     ImagemFrame.Name = "ImagemFrame"
-    ImagemFrame.Size = UDim2.new(0, 200, 0, 150)
-    ImagemFrame.Position = UDim2.new(0.05, 0, 0.5, -75)
+    ImagemFrame.Size = UDim2.new(0,200,0,150)
+    ImagemFrame.Position = POSICAO_INICIAL_GUI
     ImagemFrame.BackgroundTransparency = 1
     ImagemFrame.Active = true
     ImagemFrame.Draggable = true
@@ -39,54 +41,67 @@ local function CriarSistema()
 
     local Imagem = Instance.new("ImageLabel")
     Imagem.Name = "Imagem"
-    Imagem.Size = UDim2.new(1, 0, 1, 0)
+    Imagem.Size = UDim2.new(1,0,1,0)
     Imagem.BackgroundTransparency = 1
     Imagem.Image = IMAGE_ID
     Imagem.Parent = ImagemFrame
 
-    -- ===== ENGRENAGEM (MAIOR) =====
+    -- ===== ENGRENAGEM (MAIOR) + ALTERNÂNCIA COM EMOJI ❌️ =====
     local BtnEngrenagem = Instance.new("TextButton")
     BtnEngrenagem.Name = "BtnEngrenagem"
-    BtnEngrenagem.Size = UDim2.new(0, 40, 0, 40)
-    BtnEngrenagem.Position = UDim2.new(1, -50, 0, 5)
+    BtnEngrenagem.Size = UDim2.new(0,40,0,40)
+    BtnEngrenagem.Position = UDim2.new(1,-50,0,5)
     BtnEngrenagem.BackgroundTransparency = 0.4
-    BtnEngrenagem.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+    BtnEngrenagem.BackgroundColor3 = Color3.fromRGB(40,40,40)
     BtnEngrenagem.BorderSizePixel = 1
-    BtnEngrenagem.BorderColor3 = Color3.fromRGB(120, 120, 120)
+    BtnEngrenagem.BorderColor3 = Color3.fromRGB(120,120,120)
     BtnEngrenagem.Text = "⚙️"
-    BtnEngrenagem.TextColor3 = Color3.fromRGB(255, 255, 255)
+    BtnEngrenagem.TextColor3 = Color3.fromRGB(255,255,255)
     BtnEngrenagem.Font = Enum.Font.GothamBold
     BtnEngrenagem.TextSize = 18
     BtnEngrenagem.Parent = ImagemFrame
 
-    -- ===== JANELA DE CONFIGURAÇÃO (ALTURA AUMENTADA PARA O AVISO) =====
+    -- ===== JANELA DE CONFIGURAÇÃO =====
     local Janela = Instance.new("Frame")
     Janela.Name = "Janela"
-    Janela.Size = UDim2.new(0, 280, 0, 280)
-    Janela.Position = UDim2.new(0.5, -140, 0.5, -140)
-    Janela.BackgroundColor3 = Color3.fromRGB(160, 160, 160)
+    Janela.Size = UDim2.new(0,280,0,300)
+    Janela.Position = UDim2.new(0.5,-140,0.5,-150)
+    Janela.BackgroundColor3 = Color3.fromRGB(160,160,160)
     Janela.BorderSizePixel = 3
-    Janela.BorderColor3 = Color3.fromRGB(100, 100, 100)
+    Janela.BorderColor3 = Color3.fromRGB(100,100,100)
     Janela.Visible = false
     Janela.Parent = ScreenGui
 
+    -- Botão X EMOJI ❌️ DENTRO DA JANELA (FECHAR)
+    local BtnFecharJanela = Instance.new("TextButton")
+    BtnFecharJanela.Name = "BtnFecharJanela"
+    BtnFecharJanela.Size = UDim2.new(0,30,0,30)
+    BtnFecharJanela.Position = UDim2.new(1,-35,0,2)
+    BtnFecharJanela.BackgroundTransparency = 0.3
+    BtnFecharJanela.BackgroundColor3 = Color3.fromRGB(180,40,40)
+    BtnFecharJanela.Text = "❌️"
+    BtnFecharJanela.TextColor3 = Color3.fromRGB(255,255,255)
+    BtnFecharJanela.Font = Enum.Font.GothamBold
+    BtnFecharJanela.TextSize = 16
+    BtnFecharJanela.Parent = Janela
+
     local TituloJanela = Instance.new("TextLabel")
-    TituloJanela.Size = UDim2.new(1, 0, 0, 35)
-    TituloJanela.Position = UDim2.new(0, 0, 0, 0)
-    TituloJanela.BackgroundColor3 = Color3.fromRGB(140, 140, 140)
+    TituloJanela.Size = UDim2.new(1,-40,0,35)
+    TituloJanela.Position = UDim2.new(0,0,0,0)
+    TituloJanela.BackgroundColor3 = Color3.fromRGB(140,140,140)
     TituloJanela.Text = "CONFIGURAR HITBOX"
-    TituloJanela.TextColor3 = Color3.fromRGB(40, 40, 40)
+    TituloJanela.TextColor3 = Color3.fromRGB(40,40,40)
     TituloJanela.Font = Enum.Font.GothamBold
     TituloJanela.TextSize = 16
     TituloJanela.Parent = Janela
 
     -- Campo Potência
     local LabelPower = Instance.new("TextLabel")
-    LabelPower.Size = UDim2.new(0.85, 0, 0, 22)
-    LabelPower.Position = UDim2.new(0.075, 0, 0, 50)
+    LabelPower.Size = UDim2.new(0.85,0,0,22)
+    LabelPower.Position = UDim2.new(0.075,0,0,50)
     LabelPower.BackgroundTransparency = 1
     LabelPower.Text = "POTÊNCIA:"
-    LabelPower.TextColor3 = Color3.fromRGB(40, 40, 40)
+    LabelPower.TextColor3 = Color3.fromRGB(40,40,40)
     LabelPower.Font = Enum.Font.GothamBold
     LabelPower.TextSize = 13
     LabelPower.TextXAlignment = Enum.TextXAlignment.Left
@@ -94,13 +109,13 @@ local function CriarSistema()
 
     local InputPower = Instance.new("TextBox")
     InputPower.Name = "InputPower"
-    InputPower.Size = UDim2.new(0.85, 0, 0, 32)
-    InputPower.Position = UDim2.new(0.075, 0, 0, 74)
-    InputPower.BackgroundColor3 = Color3.fromRGB(240, 240, 240)
+    InputPower.Size = UDim2.new(0.85,0,0,32)
+    InputPower.Position = UDim2.new(0.075,0,0,74)
+    InputPower.BackgroundColor3 = Color3.fromRGB(240,240,240)
     InputPower.BorderSizePixel = 1
-    InputPower.BorderColor3 = Color3.fromRGB(100, 100, 100)
+    InputPower.BorderColor3 = Color3.fromRGB(100,100,100)
     InputPower.Text = DEFAULT_POWER
-    InputPower.TextColor3 = Color3.fromRGB(30, 30, 30)
+    InputPower.TextColor3 = Color3.fromRGB(30,30,30)
     InputPower.Font = Enum.Font.Gotham
     InputPower.TextSize = 14
     InputPower.ClearTextOnFocus = false
@@ -108,11 +123,11 @@ local function CriarSistema()
 
     -- Campo Duração
     local LabelTime = Instance.new("TextLabel")
-    LabelTime.Size = UDim2.new(0.85, 0, 0, 22)
-    LabelTime.Position = UDim2.new(0.075, 0, 0, 115)
+    LabelTime.Size = UDim2.new(0.85,0,0,22)
+    LabelTime.Position = UDim2.new(0.075,0,0,115)
     LabelTime.BackgroundTransparency = 1
     LabelTime.Text = "DURAÇÃO:"
-    LabelTime.TextColor3 = Color3.fromRGB(40, 40, 40)
+    LabelTime.TextColor3 = Color3.fromRGB(40,40,40)
     LabelTime.Font = Enum.Font.GothamBold
     LabelTime.TextSize = 13
     LabelTime.TextXAlignment = Enum.TextXAlignment.Left
@@ -120,13 +135,13 @@ local function CriarSistema()
 
     local InputTime = Instance.new("TextBox")
     InputTime.Name = "InputTime"
-    InputTime.Size = UDim2.new(0.85, 0, 0, 32)
-    InputTime.Position = UDim2.new(0.075, 0, 0, 139)
-    InputTime.BackgroundColor3 = Color3.fromRGB(240, 240, 240)
+    InputTime.Size = UDim2.new(0.85,0,0,32)
+    InputTime.Position = UDim2.new(0.075,0,0,139)
+    InputTime.BackgroundColor3 = Color3.fromRGB(240,240,240)
     InputTime.BorderSizePixel = 1
-    InputTime.BorderColor3 = Color3.fromRGB(100, 100, 100)
+    InputTime.BorderColor3 = Color3.fromRGB(100,100,100)
     InputTime.Text = DEFAULT_TIME
-    InputTime.TextColor3 = Color3.fromRGB(30, 30, 30)
+    InputTime.TextColor3 = Color3.fromRGB(30,30,30)
     InputTime.Font = Enum.Font.Gotham
     InputTime.TextSize = 14
     InputTime.ClearTextOnFocus = false
@@ -135,36 +150,36 @@ local function CriarSistema()
     -- Botões
     local BtnStart = Instance.new("TextButton")
     BtnStart.Name = "BtnStart"
-    BtnStart.Size = UDim2.new(0.40, 0, 0, 35)
-    BtnStart.Position = UDim2.new(0.075, 0, 0, 185)
-    BtnStart.BackgroundColor3 = Color3.fromRGB(60, 160, 80)
+    BtnStart.Size = UDim2.new(0.40,0,0,35)
+    BtnStart.Position = UDim2.new(0.075,0,0,185)
+    BtnStart.BackgroundColor3 = Color3.fromRGB(60,160,80)
     BtnStart.Text = "INICIAR"
-    BtnStart.TextColor3 = Color3.fromRGB(255, 255, 255)
+    BtnStart.TextColor3 = Color3.fromRGB(255,255,255)
     BtnStart.Font = Enum.Font.GothamBold
     BtnStart.TextSize = 14
     BtnStart.Parent = Janela
 
     local BtnStop = Instance.new("TextButton")
     BtnStop.Name = "BtnStop"
-    BtnStop.Size = UDim2.new(0.40, 0, 0, 35)
-    BtnStop.Position = UDim2.new(0.525, 0, 0, 185)
-    BtnStop.BackgroundColor3 = Color3.fromRGB(180, 60, 60)
+    BtnStop.Size = UDim2.new(0.40,0,0,35)
+    BtnStop.Position = UDim2.new(0.525,0,0,185)
+    BtnStop.BackgroundColor3 = Color3.fromRGB(180,60,60)
     BtnStop.Text = "PARAR"
-    BtnStop.TextColor3 = Color3.fromRGB(255, 255, 255)
+    BtnStop.TextColor3 = Color3.fromRGB(255,255,255)
     BtnStop.Font = Enum.Font.GothamBold
     BtnStop.TextSize = 14
     BtnStop.Parent = Janela
 
-    -- ===== ⚠️AVISO VERMELHO (ABAIXO DOS BOTÕES⚠️) =====
+    -- ===== AVISO VERMELHO (LETRA AUMENTADA) =====
     local AvisoLabel = Instance.new("TextLabel")
     AvisoLabel.Name = "AvisoLabel"
-    AvisoLabel.Size = UDim2.new(0.85, 0, 0, 55)
-    AvisoLabel.Position = UDim2.new(0.075, 0, 0, 230)
+    AvisoLabel.Size = UDim2.new(0.85,0,0,65)
+    AvisoLabel.Position = UDim2.new(0.075,0,0,230)
     AvisoLabel.BackgroundTransparency = 1
     AvisoLabel.Text = AVISO_TEXTO
-    AvisoLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+    AvisoLabel.TextColor3 = Color3.fromRGB(255,0,0)
     AvisoLabel.Font = Enum.Font.GothamBold
-    AvisoLabel.TextSize = 10
+    AvisoLabel.TextSize = 11 -- ✅ AUMENTEI A LETRA DO AVISO
     AvisoLabel.TextScaled = false
     AvisoLabel.TextWrapped = true
     AvisoLabel.Parent = Janela
@@ -174,13 +189,13 @@ local function CriarSistema()
 
     -- ===== PROTEÇÃO DE TEXTO =====
     local function FiltrarApenasNumeros(texto)
-        local filtrado = texto:gsub("[^0-9.eE]", "")
+        local filtrado = texto:gsub("[^0-9.eE]","")
         local pontos = 0
         local resultado = ""
         for c in filtrado:gmatch(".") do
             if c == "." then
-                pontos = pontos + 1
-                if pontos > 1 then continue end
+                pontos = pontos +1
+                if pontos>1 then continue end
             end
             resultado = resultado .. c
         end
@@ -202,59 +217,55 @@ local function CriarSistema()
     InputTime:GetPropertyChangedSignal("Text"):Connect(function()
         local filtrado = FiltrarApenasNumeros(InputTime.Text)
         if filtrado ~= InputTime.Text then
-            InputTime.Text = filtrado
+            InputPower.Text = filtrado
         end
-    end)
-    InputTime.FocusLost:Connect(function()
         if InputTime.Text == "" or InputTime.Text == "." then
             InputTime.Text = DEFAULT_TIME
         end
     end)
 
-    -- ===== ABRIR/FECHAR JANELA — ENGRENAGEM ↔ X =====
+    -- ===== ABRIR/FECHAR JANELA + RESET POSIÇÃO GUI PRINCIPAL (NÃO TOCA NOS VALORES) =====
     local function AlternarJanela()
         JanelaAberta = not JanelaAberta
         Janela.Visible = JanelaAberta
+        BtnEngrenagem.Text = JanelaAberta and "❌️" or "⚙️"
         if JanelaAberta then
-            BtnEngrenagem.Text = "❌️"
-            BtnEngrenagem.TextSize = 20
-        else
-            BtnEngrenagem.Text = "⚙️"
-            BtnEngrenagem.TextSize = 18
+            -- ✅ RESETA APENAS A POSIÇÃO DO GUI PRINCIPAL (ImagemFrame)
+            ImagemFrame.Position = POSICAO_INICIAL_GUI
         end
     end
 
     BtnEngrenagem.MouseButton1Click:Connect(AlternarJanela)
+    BtnFecharJanela.MouseButton1Click:Connect(function()
+        JanelaAberta = false
+        Janela.Visible = false
+        BtnEngrenagem.Text = "⚙️"
+    end)
 
     -- ===== FUNÇÕES DOS BOTÕES =====
     BtnStart.MouseButton1Click:Connect(function()
         local power = tonumber(InputPower.Text) or 0.50
         local time = tonumber(InputTime.Text) or 9e9
-        
         HitboxModule:StopExtendingHitbox()
         task.wait(0.05)
-        HitboxModule:ExtendHitbox(power, time)
-        
-        BtnStart.BackgroundColor3 = Color3.fromRGB(40, 200, 80)
-        task.delay(0.25, function()
+        HitboxModule:ExtendHitbox(power,time)
+        BtnStart.BackgroundColor3 = Color3.fromRGB(40,200,80)
+        task.delay(0.25,function()
             if BtnStart and BtnStart.Parent then
-                BtnStart.BackgroundColor3 = Color3.fromRGB(60, 160, 80)
+                BtnStart.BackgroundColor3 = Color3.fromRGB(60,160,80)
             end
         end)
-        
-        print("[✅ Hitbox Jason] Ativado! Potência:", power, "| Duração:", time)
+        print("[✅ Hitbox Jason] Ativado! Potência:",power,"| Duração:",time)
     end)
 
     BtnStop.MouseButton1Click:Connect(function()
         HitboxModule:StopExtendingHitbox()
-        
-        BtnStop.BackgroundColor3 = Color3.fromRGB(220, 40, 40)
-        task.delay(0.25, function()
+        BtnStop.BackgroundColor3 = Color3.fromRGB(220,40,40)
+        task.delay(0.25,function()
             if BtnStop and BtnStop.Parent then
-                BtnStop.BackgroundColor3 = Color3.fromRGB(180, 60, 60)
+                BtnStop.BackgroundColor3 = Color3.fromRGB(180,60,60)
             end
         end)
-        
         print("[🛑 Hitbox Jason] Parado!")
     end)
 end
@@ -262,4 +273,3 @@ end
 -- ===== INICIA =====
 CriarSistema()
 print("[✅ hitbox jason] Carregado! Clique na engrenagem para configurar")
--- =============================================
