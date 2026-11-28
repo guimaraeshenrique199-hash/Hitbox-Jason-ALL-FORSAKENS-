@@ -3,17 +3,67 @@
 😼by henrique😼 | 🔥SCRIPT OP🔥
 ]]
 
--- ===== CARREGA O MÓDULO =====
-local HitboxModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/nexeralt/ForsakenHitboxExtender/refs/heads/main/open%20source.luau"))()
+-- ===== MÓDULO FORSAKEN DIRETO NO SCRIPT =====
+local lolz = {}
+if getgenv().emergency_stop == nil or not getgenv().emergency_stop then
+    getgenv().emergency_stop = false
+end
+
+function StudsIntoPower(studs)
+    return (studs * 6)
+end
+
+function lolz:ExtendHitbox(studs, time)
+    local distance = StudsIntoPower(studs)
+    local start = tick()
+    local connection = nil
+    if getgenv().emergency_stop == true then
+        getgenv().emergency_stop = false
+    end
+    repeat game:GetService("RunService").Heartbeat:Wait()
+        local velocity = nil
+        while not (game:GetService("Players").LocalPlayer.Character and game:GetService("Players").LocalPlayer.Character.Parent and game:GetService("Players").LocalPlayer.Character.HumanoidRootPart and game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.Parent) do
+            game:GetService("RunService").Heartbeat:Wait()
+        end
+        velocity = game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.Velocity
+        game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.Velocity = velocity * distance + (game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame.LookVector * distance)
+        game:GetService("RunService").RenderStepped:Wait()
+        if (game:GetService("Players").LocalPlayer.Character and game:GetService("Players").LocalPlayer.Character.Parent and game:GetService("Players").LocalPlayer.Character.HumanoidRootPart and game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.Parent) then
+            game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.Velocity = velocity
+        end
+    until tick() - start > tonumber(time) or getgenv().emergency_stop == true
+    if getgenv().emergency_stop == true then
+        getgenv().emergency_stop = false
+    end
+end
+
+function lolz:StopExtendingHitbox()
+    getgenv().emergency_stop = true
+end
+
+local HitboxModule = lolz
 
 local Players = game:GetService("Players")
+local SoundService = game:GetService("SoundService")
 local PlayerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 -- ===== CONFIGURAÇÕES =====
 local DEFAULT_POWER = "0.50"
 local DEFAULT_TIME = "9e9"
-local IMAGE_ID = "rbxassetid://133935885466208"
-local AVISO_TEXTO = "[AVISO] esse script você pode tomar ban por causa de speed hack então jogue com cópias de FORSAKEN que não exista Anti-cheat porque esse script você pode tomar BAN PERMANENTEMENTE usando ele"
+
+local LISTA_IMAGENS = {
+    "rbxassetid://133935885466208",
+    "rbxassetid://116982913341142",
+    "rbxassetid://120340028473320"
+}
+local MUSICA_ID = "rbxassetid://93575975399129"
+
+local AVISO_TEXTO = "[AVISO] Esse script você pode tomar ban por causa de SPEED HACK então Jogue com cópias de FORSAKEN que não exista Anti-cheat porque esse script você pode tomar BAN PERMANENTEMENTE usando ele"
+
+local musicaAtiva = false
+local somLocal = Instance.new("Sound")
+somLocal.Looped = true
+somLocal.Parent = SoundService
 
 -- ===== CRIA TUDO =====
 local function CriarSistema()
@@ -41,10 +91,10 @@ local function CriarSistema()
     Imagem.Name = "Imagem"
     Imagem.Size = UDim2.new(1,0,1,0)
     Imagem.BackgroundTransparency = 1
-    Imagem.Image = IMAGE_ID
+    Imagem.Image = LISTA_IMAGENS[1]
     Imagem.Parent = ImagemFrame
 
-    -- ===== ENGRENAGEM (MAIOR) + ALTERNÂNCIA COM EMOJI ❌ =====
+    -- ===== ENGRENAGEM ⚙️ =====
     local BtnEngrenagem = Instance.new("TextButton")
     BtnEngrenagem.Name = "BtnEngrenagem"
     BtnEngrenagem.Size = UDim2.new(0,40,0,40)
@@ -58,6 +108,21 @@ local function CriarSistema()
     BtnEngrenagem.Font = Enum.Font.GothamBold
     BtnEngrenagem.TextSize = 18
     BtnEngrenagem.Parent = ImagemFrame
+
+    -- ===== BOTÃO DE MÚSICA 🔇 / 🔊 EMBAIXO DA ENGRENAGEM =====
+    local BtnMusica = Instance.new("TextButton")
+    BtnMusica.Name = "BtnMusica"
+    BtnMusica.Size = UDim2.new(0,40,0,40)
+    BtnMusica.Position = UDim2.new(1,-50,0,50)
+    BtnMusica.BackgroundTransparency = 0.4
+    BtnMusica.BackgroundColor3 = Color3.fromRGB(40,40,40)
+    BtnMusica.BorderSizePixel = 1
+    BtnMusica.BorderColor3 = Color3.fromRGB(120,120,120)
+    BtnMusica.Text = "🔇"
+    BtnMusica.TextColor3 = Color3.fromRGB(255,255,255)
+    BtnMusica.Font = Enum.Font.GothamBold
+    BtnMusica.TextSize = 18
+    BtnMusica.Parent = ImagemFrame
 
     -- ===== JANELA DE CONFIGURAÇÃO =====
     local Janela = Instance.new("Frame")
@@ -87,7 +152,7 @@ local function CriarSistema()
     TituloJanela.Size = UDim2.new(1,-40,0,35)
     TituloJanela.Position = UDim2.new(0,0,0,0)
     TituloJanela.BackgroundColor3 = Color3.fromRGB(140,140,140)
-    TituloJanela.Text = "CONFIGURAR HITBOX"
+    TituloJanela.Text = "CONFIGURAÇÃO DA HITBOX"
     TituloJanela.TextColor3 = Color3.fromRGB(40,40,40)
     TituloJanela.Font = Enum.Font.GothamBold
     TituloJanela.TextSize = 16
@@ -98,7 +163,7 @@ local function CriarSistema()
     LabelPower.Size = UDim2.new(0.85,0,0,22)
     LabelPower.Position = UDim2.new(0.075,0,0,50)
     LabelPower.BackgroundTransparency = 1
-    LabelPower.Text = "POTÊNCIA:"
+    LabelPower.Text = "CONFIGURAR A HITBOX🔪:"
     LabelPower.TextColor3 = Color3.fromRGB(40,40,40)
     LabelPower.Font = Enum.Font.GothamBold
     LabelPower.TextSize = 13
@@ -124,7 +189,7 @@ local function CriarSistema()
     LabelTime.Size = UDim2.new(0.85,0,0,22)
     LabelTime.Position = UDim2.new(0.075,0,0,115)
     LabelTime.BackgroundTransparency = 1
-    LabelTime.Text = "DURAÇÃO:"
+    LabelTime.Text = "DURAÇÃO⏱️:"
     LabelTime.TextColor3 = Color3.fromRGB(40,40,40)
     LabelTime.Font = Enum.Font.GothamBold
     LabelTime.TextSize = 13
@@ -168,7 +233,7 @@ local function CriarSistema()
     BtnStop.TextSize = 14
     BtnStop.Parent = Janela
 
-    -- ===== AVISO VERMELHO (LETRA AUMENTADA) =====
+    -- ===== AVISO VERMELHO =====
     local AvisoLabel = Instance.new("TextLabel")
     AvisoLabel.Name = "AvisoLabel"
     AvisoLabel.Size = UDim2.new(0.85,0,0,65)
@@ -182,7 +247,6 @@ local function CriarSistema()
     AvisoLabel.TextWrapped = true
     AvisoLabel.Parent = Janela
 
-    -- ===== ESTADO DA JANELA =====
     local JanelaAberta = false
 
     -- ===== PROTEÇÃO DE TEXTO =====
@@ -224,7 +288,7 @@ local function CriarSistema()
         end
     end)
 
-    -- ===== ABRIR/FECHAR JANELA (SEM RESET DE POSIÇÃO DO GUI) =====
+    -- ===== ABRIR/FECHAR JANELA =====
     local function AlternarJanela()
         JanelaAberta = not JanelaAberta
         Janela.Visible = JanelaAberta
@@ -236,6 +300,19 @@ local function CriarSistema()
         JanelaAberta = false
         Janela.Visible = false
         BtnEngrenagem.Text = "⚙️"
+    end)
+
+    -- ===== BOTÃO DE MÚSICA =====
+    BtnMusica.MouseButton1Click:Connect(function()
+        musicaAtiva = not musicaAtiva
+        if musicaAtiva then
+            BtnMusica.Text = "🔊"
+            somLocal.SoundId = MUSICA_ID
+            somLocal:Play()
+        else
+            BtnMusica.Text = "🔇"
+            somLocal:Stop()
+        end
     end)
 
     -- ===== FUNÇÕES DOS BOTÕES =====
@@ -263,6 +340,18 @@ local function CriarSistema()
             end
         end)
         print("[🛑 Hitbox Jason] Parado!")
+    end)
+
+    -- ===== LOOP PARA TROCAR AS IMAGENS A CADA 2 MINUTOS =====
+    task.spawn(function()
+        local indice = 1
+        while task.wait(120) do
+            indice = indice + 1
+            if indice > #LISTA_IMAGENS then
+                indice = 1
+            end
+            Imagem.Image = LISTA_IMAGENS[indice]
+        end
     end)
 end
 
